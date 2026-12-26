@@ -3,6 +3,7 @@
 <html>
 <head>
   <title>Test</title>
+
   <style>
     body {
       font-family: sans-serif;
@@ -29,23 +30,33 @@
       }
     }
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Horizontal thumbnail row */
+    .thumbnails {
+      display: flex;
       gap: 15px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 10px 0 15px;
+      scroll-behavior: smooth;
     }
 
     .thumbnail {
       width: 150px;
       height: 150px;
+      flex: 0 0 150px;
       object-fit: cover;
       border-radius: 8px;
       cursor: pointer;
     }
 
+    .thumbnail:hover {
+      opacity: 0.8;
+    }
+
+    /* Full-size image display */
     .full-image {
       display: none;
-      margin-top: 15px;
+      margin-top: 20px;
     }
 
     .full-image img {
@@ -55,34 +66,35 @@
     }
   </style>
 </head>
+
 <body>
 
   <h1>My Photos</h1>
 
-  <div class="gallery">
-    <div>
-      <img
-        src="v22.png"
-        alt="Photo thumbnail"
-        class="thumbnail"
-        onclick="toggleImage()"
-      >
+  <!-- Thumbnails -->
+  <div class="thumbnails">
+    <img src="a.jpg" class="thumbnail" alt="Photo A"
+         onclick="showImage('a.jpg')">
 
-      <div class="full-image" id="fullImage">
-        <img src="v22.png" alt="Full-size photo">
-      </div>
-    </div>
+    <img src="b.jpg" class="thumbnail" alt="Photo B"
+         onclick="showImage('b.jpg')">
+
+    <img src="c.jpg" class="thumbnail" alt="Photo C"
+         onclick="showImage('c.jpg')">
+  </div>
+
+  <!-- Full-size image -->
+  <div class="full-image" id="fullImage">
+    <img id="displayImage" src="" alt="Selected photo">
   </div>
 
   <script>
-    function toggleImage() {
-      const image = document.getElementById("fullImage");
+    function showImage(filename) {
+      const container = document.getElementById("fullImage");
+      const image = document.getElementById("displayImage");
 
-      if (image.style.display === "block") {
-        image.style.display = "none";
-      } else {
-        image.style.display = "block";
-      }
+      image.src = filename;
+      container.style.display = "block";
     }
   </script>
 
